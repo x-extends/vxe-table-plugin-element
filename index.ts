@@ -241,8 +241,11 @@ function getDatePickerCellValue (renderOpts: VxeGlobalRendererHandles.RenderOpti
     case 'daterange':
       cellValue = getFormatDates(cellValue, props, ` ${rangeSeparator} `, 'YYYY-MM-DD')
       break
+    case 'datetime':
+      cellValue = getFormatDate(cellValue, props, 'YYYY-MM-DD HH:mm:ss')
+      break
     case 'datetimerange':
-      cellValue = getFormatDates(cellValue, props, ` ${rangeSeparator} `, 'YYYY-MM-DD HH:ss:mm')
+      cellValue = getFormatDates(cellValue, props, ` ${rangeSeparator} `, 'YYYY-MM-DD HH:mm:ss')
       break
     case 'monthrange':
       cellValue = getFormatDates(cellValue, props, ` ${rangeSeparator} `, 'YYYY-MM')
@@ -710,7 +713,7 @@ export const VXETablePluginElement = {
               case 'daterange':
                 return equalDaterange(cellValue, data, props, 'YYYY-MM-DD')
               case 'datetimerange':
-                return equalDaterange(cellValue, data, props, 'YYYY-MM-DD HH:ss:mm')
+                return equalDaterange(cellValue, data, props, 'YYYY-MM-DD HH:mm:ss')
               case 'monthrange':
                 return equalDaterange(cellValue, data, props, 'YYYY-MM')
               default:
